@@ -10,6 +10,7 @@ import '@fontsource/jetbrains-mono/500.css';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://brick-ledger.vercel.app'),
   title: 'BrickLedger – Verified Local Property Guides & RERA Advisory',
   description:
     'Compare local property prices, carpet areas, MahaRERA records, and connectivity across Dombivli, Thane, Navi Mumbai, Mumbai, and Pune with BrickLedger.',

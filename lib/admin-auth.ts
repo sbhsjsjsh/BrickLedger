@@ -1,9 +1,23 @@
 import crypto from 'node:crypto';
 import { promises as fs } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { NextRequest } from 'next/server';
 
-const AUTH_FILE = path.join(process.cwd(), 'data', 'admin-auth.json');
+const PRIMARY_AUTH_FILE = path.join(process.cwd(), 'data', 'admin-auth.json');
+const FALLBACK_AUTH_FILE = path.join(os.tmpdir(), 'brickledger-data', 'admin-auth.json');
+
+async function resolveAuthFile(): Promise<string> {
+  const primaryDir = path.dirname(PRIMARY_AUTH_FILE);
+  try {
+    await fs.mkdir(primaryDir, { recursive: true });
+    await fs.access(primaryDir, fs.constants.W_OK);
+    return PRIMARY_AUTH_FILE;
+  } catch {
+    await fs.mkdir(path.dirname(FALLBACK_AUTH_FILE), { recursive: true });
+    return FALLBACK_AUTH_FILE;
+  }
+}
 
 interface StoredAdminHash {
   salt: string;
@@ -24,14 +38,16 @@ function getEnvAdminPassword(): string {
 }
 
 async function readStoredHash(): Promise<StoredAdminHash | null> {
-  try {
-    const raw = await fs.readFile(AUTH_FILE, 'utf8');
-    const parsed = JSON.parse(raw) as StoredAdminHash;
-    if (parsed.salt && parsed.hash) return parsed;
-    return null;
-  } catch {
-    return null;
+  for (const candidate of [PRIMARY_AUTH_FILE, FALLBACK_AUTH_FILE]) {
+    try {
+      const raw = await fs.readFile(candidate, 'utf8');
+      const parsed = JSON.parse(raw) as StoredAdminHash;
+      if (parsed.salt && parsed.hash) return parsed;
+    } catch {
+      // try next path
+    }
   }
+  return null;
 }
 
 export async function getAdminAuthStatus(): Promise<{
@@ -66,8 +82,9 @@ export async function claimInitialAdminPassword(password: string): Promise<void>
     claimedAt: new Date().toISOString(),
   };
 
-  await fs.mkdir(path.dirname(AUTH_FILE), { recursive: true });
-  const handle = await fs.open(AUTH_FILE, 'wx');
+  const authFile = await resolveAuthFile();
+  await fs.mkdir(path.dirname(authFile), { recursive: true });
+  const handle = await fs.open(authFile, 'wx');
   try {
     await handle.writeFile(JSON.stringify(payload, null, 2), 'utf8');
   } finally {

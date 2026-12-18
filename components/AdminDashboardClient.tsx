@@ -522,7 +522,7 @@ export default function AdminDashboardClient() {
               BrickLedger
             </Link>
             <span className="text-slate-300">/</span>
-            <span className="font-medium text-slate-600">SEO Admin Console</span>
+            <span className="font-medium text-slate-600">Admin Dashboard</span>
           </div>
 
           <div className="flex items-center gap-3">

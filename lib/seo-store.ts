@@ -11,8 +11,22 @@ import {
   SiteConfig,
 } from './seo-types';
 
-const DATA_DIR = path.join(process.cwd(), 'data');
-const STORE_PATH = path.join(DATA_DIR, 'seo-store.json');
+import os from 'node:os';
+
+const PRIMARY_DATA_DIR = path.join(process.cwd(), 'data');
+const FALLBACK_DATA_DIR = path.join(os.tmpdir(), 'brickledger-data');
+const STORE_FILENAME = 'seo-store.json';
+
+async function resolveStorePath(): Promise<string> {
+  try {
+    await fs.mkdir(PRIMARY_DATA_DIR, { recursive: true });
+    await fs.access(PRIMARY_DATA_DIR, fs.constants.W_OK);
+    return path.join(PRIMARY_DATA_DIR, STORE_FILENAME);
+  } catch {
+    await fs.mkdir(FALLBACK_DATA_DIR, { recursive: true });
+    return path.join(FALLBACK_DATA_DIR, STORE_FILENAME);
+  }
+}
 
 const RESERVED_SLUGS = new Set([
   'admin',
@@ -48,20 +62,35 @@ export function isValidSlug(slug: string): boolean {
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
 }
 
-async function ensureStoreFile(): Promise<SeoStoreData> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+async function readStoreCandidate(filePath: string): Promise<SeoStoreData | null> {
   try {
-    const raw = await fs.readFile(STORE_PATH, 'utf8');
+    const raw = await fs.readFile(filePath, 'utf8');
     const parsed = JSON.parse(raw) as SeoStoreData;
     if (Array.isArray(parsed.pages) && parsed.config) {
+      const mergedConfig: SiteConfig = {
+        ...DEFAULT_SITE_CONFIG,
+        ...parsed.config,
+        customDomain: parsed.config.customDomain?.trim() || DEFAULT_SITE_CONFIG.customDomain,
+      };
       return {
-        config: parsed.config,
+        config: mergedConfig,
         pages: parsed.pages,
         enquiries: Array.isArray(parsed.enquiries) ? parsed.enquiries : [],
       };
     }
   } catch {
-    // Initialize seed data on first read
+    return null;
+  }
+  return null;
+}
+
+async function ensureStoreFile(): Promise<SeoStoreData> {
+  const storePath = await resolveStorePath();
+  const existing =
+    (await readStoreCandidate(storePath)) ||
+    (await readStoreCandidate(path.join(PRIMARY_DATA_DIR, STORE_FILENAME)));
+  if (existing) {
+    return existing;
   }
 
   const initial: SeoStoreData = {
@@ -74,10 +103,11 @@ async function ensureStoreFile(): Promise<SeoStoreData> {
 }
 
 async function writeStoreAtomic(data: SeoStoreData): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const tempPath = `${STORE_PATH}.${process.pid}.${Date.now()}.tmp`;
+  const storePath = await resolveStorePath();
+  await fs.mkdir(path.dirname(storePath), { recursive: true });
+  const tempPath = `${storePath}.${process.pid}.${Date.now()}.tmp`;
   await fs.writeFile(tempPath, JSON.stringify(data, null, 2), 'utf8');
-  await fs.rename(tempPath, STORE_PATH);
+  await fs.rename(tempPath, storePath);
 }
 
 export async function readSeoStore(): Promise<SeoStoreData> {

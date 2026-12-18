@@ -2,7 +2,7 @@ import { SeoPageRecord, SiteConfig } from './seo-types';
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   brandName: 'BrickLedger',
-  customDomain: '',
+  customDomain: 'https://brick-ledger.vercel.app',
   contactPhone: '+91 98204 11420',
   contactEmail: 'desk@brickledger.in',
   updatedAt: '2026-12-17T08:00:00.000Z',

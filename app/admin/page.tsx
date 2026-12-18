@@ -4,7 +4,7 @@ import AdminDashboardClient from '@/components/AdminDashboardClient';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'SEO Admin Console | BrickLedger',
+  title: 'Admin Dashboard | BrickLedger',
   robots: {
     index: false,
     follow: false,

@@ -12,7 +12,7 @@ export default function SiteFooter({
   return (
     <footer className="border-t border-slate-200 bg-white text-slate-600">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div className="space-y-3">
             <Link href="/" className="text-lg font-bold tracking-tight text-slate-900">
               BrickLedger
@@ -73,32 +73,6 @@ export default function SiteFooter({
               <li>
                 <Link href="/stamp-duty-registration-mumbai-guide" className="hover:text-teal-700">
                   Stamp Duty in Mumbai Maharashtra
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-2.5">
-            <h3 className="text-sm font-semibold text-slate-900">Directory & Crawl Maps</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/guides" className="hover:text-teal-700">
-                  All Published Guides
-                </Link>
-              </li>
-              <li>
-                <Link href="/sitemap.xml" className="hover:text-teal-700">
-                  XML Sitemap
-                </Link>
-              </li>
-              <li>
-                <Link href="/robots.txt" className="hover:text-teal-700">
-                  Robots.txt
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin" className="hover:text-teal-700">
-                  SEO Admin Console
                 </Link>
               </li>
             </ul>
