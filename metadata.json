@@ -1,0 +1,6 @@
+{
+  "name": "BrickLedger",
+  "description": "Verified local real estate guides, MahaRERA project insights, and property price research across Dombivli, Thane, Navi Mumbai, Mumbai, and Pune.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
