@@ -4,7 +4,7 @@ import { LOCALITIES_PART1 } from './batch-localities-part1';
 import { SEGMENTS_20 } from './batch-segments-20';
 import { SeoPageRecord } from './seo-types';
 
-const BASE_LIVE_INDEXABLE_SLUGS: Array<[string, { keyword: string; city: string }]> = [
+export const BASE_LIVE_INDEXABLE_SLUGS: Array<[string, { keyword: string; city: string }]> = [
   ['2-bhk-flats-dombivli-east', { keyword: '2 BHK Flats in Dombivli East', city: 'Dombivli' }],
   ['1-bhk-flats-thane-west', { keyword: '1 BHK Flats in Thane West', city: 'Thane' }],
   ['ready-to-move-flats-kharghar', { keyword: 'Ready to Move Flats in Kharghar', city: 'Navi Mumbai' }],

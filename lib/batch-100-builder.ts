@@ -118,7 +118,8 @@ export function formatMetaDesc140to160(
 
 export function buildBatchSeoRecords(
   specs: CompactTopicSpec[],
-  allKnownSlugs: Map<string, { keyword: string; city: string }>
+  allKnownSlugs: Map<string, { keyword: string; city: string }>,
+  idPrefix = 'page-batch'
 ): SeoPageRecord[] {
   return specs.map((spec, index) => {
     const dayOffset = (index % 25) + 1;
@@ -143,7 +144,7 @@ export function buildBatchSeoRecords(
       });
 
     return {
-      id: `page-batch-${String(index + 1).padStart(3, '0')}-${spec.slug.slice(0, 28)}`,
+      id: `${idPrefix}-${String(index + 1).padStart(3, '0')}-${spec.slug.slice(0, 28)}`,
       pageName: spec.h1,
       slug: spec.slug,
       city: spec.city,

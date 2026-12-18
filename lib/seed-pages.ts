@@ -1,4 +1,5 @@
 import { BATCH_100_SEO_PAGES } from './batch-100-pages';
+import { BATCH2_100_SEO_PAGES } from './batch-200-pages';
 import { SeoPageRecord, SiteConfig } from './seo-types';
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
@@ -1357,4 +1358,5 @@ export const SEED_SEO_PAGES: SeoPageRecord[] = [
     createdAt: '2026-12-10T10:00:00.000Z',
   },
   ...BATCH_100_SEO_PAGES,
+  ...BATCH2_100_SEO_PAGES,
 ];
