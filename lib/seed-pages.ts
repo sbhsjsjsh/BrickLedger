@@ -1,5 +1,6 @@
 import { BATCH_100_SEO_PAGES } from './batch-100-pages';
 import { BATCH2_100_SEO_PAGES } from './batch-200-pages';
+import { BATCH3_100_SEO_PAGES } from './batch-300-pages';
 import { SeoPageRecord, SiteConfig } from './seo-types';
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
@@ -1359,4 +1360,5 @@ export const SEED_SEO_PAGES: SeoPageRecord[] = [
   },
   ...BATCH_100_SEO_PAGES,
   ...BATCH2_100_SEO_PAGES,
+  ...BATCH3_100_SEO_PAGES,
 ];
